@@ -24,3 +24,5 @@ class HorarioDetalle(Base):
     dia_semana = Column(Integer, nullable=False)  
     tiempo_inicio = Column(Time, nullable=False)  
     tiempo_final = Column(Time, nullable=False)  
+    
+    

@@ -16,3 +16,5 @@ class Credencial(Base):
     tipo = Column(String(50), nullable=False) # tarjeta, huella, pin, rostro
     value = Column(String(255), nullable=False) # número de tarjeta, pin, etc
     creado_en = Column(DateTime, default=datetime.utcnow)
+    
+    

@@ -1,3 +1,4 @@
+from typing import Optional
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
@@ -20,7 +21,7 @@ def obtener_instancia_actual(
     )
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        instancia_id: str = payload.get("instancia_id")
+        instancia_id: Optional[str] = payload.get("instancia_id")
         
         if instancia_id is None:
             raise credentials_exception
@@ -28,9 +29,8 @@ def obtener_instancia_actual(
     except JWTError:
         raise credentials_exception
 
-    # buscar instancia en bd
     instancia = db.query(Instancia).filter(Instancia.id == instancia_id).first()
-    if instancia is None or not instancia.activa:
+    if instancia is None or not bool(instancia.activa):
         raise credentials_exception
         
     return instancia

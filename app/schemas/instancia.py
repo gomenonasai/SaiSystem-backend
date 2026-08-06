@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from typing import Optional
 from datetime import datetime
 from uuid import UUID
@@ -6,9 +6,10 @@ from uuid import UUID
 class InstanciaBase(BaseModel):
     nombre_cliente: str
     rut_empresa: Optional[str] = None
+    email: EmailStr
 
 class InstanciaCreate(InstanciaBase):
-    pass
+    password: str
 
 class InstanciaResponse(InstanciaBase):
     id: UUID

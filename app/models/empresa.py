@@ -15,3 +15,4 @@ class Empresa(Base):
     nombre = Column(String(150), nullable=False)
     rut = Column(String(20), nullable=True)
     creado_en = Column(DateTime, default=datetime.utcnow)
+    

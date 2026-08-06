@@ -20,3 +20,4 @@ class Usuario(Base):
     rut = Column(String(20), nullable=False)
     email = Column(String(150), nullable=True)
     creado_en = Column(DateTime, default=datetime.utcnow)
+    
